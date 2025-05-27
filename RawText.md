@@ -43,6 +43,8 @@ As for the parts of it, notice how each are separated neatly by curly braces ({}
 
 In each node are keys, or sub-nodes. Some nodes contain, what are called, Super Keys, which are given the special name, due to their multi-purpose usage across nodes. The most notable Super Key being, ``type``. Each node depending on a Super Key requires a certain amount of keys. Each amount will be specified in the chapter.
 
+As for the semicolon nodes, those are called Special Nodes. Special Nodes don't have many keys, and usually follow other nodes. Semicolon nodes must follow the end of each standard node such as declare or output. Don't worry, the only key is ``semicolon``, and the only value is ``;`` which can only be assigned to the key ``semicolon``.
+
 ### Declare Syntax of AST
 Here is an example node of declare:
 ``` JSON
@@ -88,9 +90,13 @@ This syntax is much less bloated than declare. Though, there still some rules. I
 
 Notice how in the "Components of an AST" section includes an example of outputting a variable, and how the output refers to the var_name? That is what is considered valid. As for literals, regardless of what type it is, make sure it is the value of the ``value`` key, and is in double-quotes.
 
-## Common Errors
+## Common Errors & Things not fully addressed
 I'll try to keep this section sort, as ISEC should point out the errors well enough for you to know what went wrong. 
 
-- **No double-quotes**
+- **Error: No double-quotes**
 
 This is a non-negotiable. Double-quotes are required for JSON, and must be used for the value of any key, even if Super Key. Failing to do so, could cause code to not become outputted correctly.
+
+#### **Requirement: Each node must be seperated with a comma**
+
+Each node must end their right-sided curly brace with a comma, like ``},`` unless it's the last node. Failing to do so, goes against JSON's rules, and will mess up output
