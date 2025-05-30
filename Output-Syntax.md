@@ -33,6 +33,19 @@ output crunch(5, 5, +); // Crunch cannot be used in output
 ```
 These limitations will either be fixed in the future, or be implemented and maintained as a feature.
 
+***
+
+## RawAST Output Syntax
+***🛈 I recommend you check [RawAST Syntax](https://github.com/Elemnto56/Intextual_File_Lang/wiki/RawText) to better understand how these systems work!***
+```JSON
+{
+ "type": "output",
+ "value": "Hello, World!"
+}
+```
+Making an Output Statement in RawAST is very simple, despite it's verbosity. First, use the Super-Key ``type``, and give it the value of ``"output"``. Next, add comma at the end to follow JSON's rules, and make the ``value`` key next. Then, whatever you want to print, give that value to the ``value`` key. Make sure if you're outputting a ``string`` (text), that it is wrapped in quotes. However, if you are printing the ``bool`` of ``true`` or ``false``, quotes are unneeded, along when outputting ``ints`` such as 5.
+
+
 ## Common Errors
 - **You misspell output**e
 
