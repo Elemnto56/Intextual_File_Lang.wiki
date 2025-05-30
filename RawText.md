@@ -39,56 +39,62 @@ Here is an example AST for Intext:
 ```
 This can be fed right into the interpreter to see your output. Though, what do certain things mean? Well, for starters, let's discuss why it looks like that. It's in a structured manner, because ASTs are put in JSON files. Due to this, they have to follow JSON rules as well. The interpreter reads the JSON, and outputs.
 
-As for the parts of it, notice how each are separated neatly by curly braces ({}) and commas? Those are called nodes. The top one is a declare node, and the very bottom is a semicolon node. Both will be explained more deeply later in this chapter. 
-
-In each node are keys, or sub-nodes. Some nodes contain, what are called, Super Keys, which are given the special name, due to their multi-purpose usage across nodes. The most notable Super Key being, ``type``. Each node depending on a Super Key requires a certain amount of keys. Each amount will be specified in the chapter.
-
-As for the semicolon nodes, those are called Special Nodes. Special Nodes don't have many keys, and usually follow other nodes. Semicolon nodes must follow the end of each standard node such as declare or output. Don't worry, the only key is ``semicolon``, and the only value is ``;`` which can only be assigned to the key ``semicolon``.
-
-### Declare Syntax of AST
-Here is an example node of declare:
-``` JSON
-[
- {
-  "type": "declare",
-  "var_type": "int",
-  "var_name": "x",
-  "var_value": "5"
- }
-]
+***Let's break down the code**
+## Nodes
+A statement in RawAST, is considered a node. How to identify a node, is by viewing the code surrounded in curly braces ({}). For example, the code below is a node.
+```JSON
+{
+ "type": "output",
+ "value": "Hello World!"
+}
 ```
-***Notice how strict it is? Let's break it down***
+Without these, the interpreter wouldn't know what to do!
 
-In the case of declare, three keys (besides the ``type`` Super Key) are required. Those being:
-``var_type`` , 
-``var_name`` , 
-and ``var_value``.
-
-#### What the keys mean and how to use them 
-- ``var_type`` requires a value type such as ``int``, ``bool``, ``float``, ``string``, or ``char``. This specified, so the interpreter knows how to assign ``var_value``.
-- ``var_name`` is the name of the variable. The name can be anything, just make sure to use underscores, and not dashes. 
-- ``var_value`` is the value of the variable. It can be an integer, boolean, or string. It just depends on the ``var_type``. For example, if ``var_type`` is ``int``, then ``var_value`` should be:
-``` JSON
-"var_value": "5"
+### Sub-Nodes
+Sub-Nodes are regular Nodes, except contained in a Standard Key. Here is an example below, from a snippet of an If Statement. To learn more about If Statements, please view the [If Statements Chapter](https://github.com/Elemnto56/Intextual_File_Lang/wiki/If-Statements).
+```JSON
+ body: [
+  {
+   "type": "output",
+   "value": "Intext Rocks!1"
+  }
+ ]
 ```
-***
+In most cases, Sub-Nodes will be contained in brackets. Similar to how a usual Node would be.
 
-## Output Syntax of AST
-Here is an example of output:
-``` JSON
-[
- {
-  "type": "output",
-  "value": "Hello World"
- }
-]
+### Special Nodes
+Special Nodes are nodes with a small amount of keys and values, and usually appear either a lot or not a lot in an AST. Think of special nodes as Super-Key's long lost cousin. 
+
+#### Semicolon Nodes
+_As of version 0.6.2 and above, this lesson won't apply to you. For those who are on 0.6.1, please pay attention._ 
+```JSON
+{
+ "semicolon": ";"
+}
 ```
+Semicolon Nodes are Special Nodes with one single key, and one value. They serve the purpose to be semicolons in what would be a line of Standard Intext. Semicolon Nodes must be places after each node. Failing to do so, will lead to an error. For an example on how to use them, look at the RawAST example. 
 
-***Let's break this down***
+However, these rules do not apply to bodies in If Statements, and RawAST in versions 0.6.2. Reason being, ISEC now automatically inserts Semicolon Nodes after regular nodes. In other words, it expects the nodes to run, but does it automatically, so you don't have to type all that boilerplate.
 
-This syntax is much less bloated than declare. Though, there still some rules. In output, the only required key is ``value``. ``value`` can either represent a literal, or variable. Just make sure if it's referring to a variable, that it's using the value from the key of ``var_name`` from the declare node.
+## Keys
+There are multiple types of keys in RawAST. Let's discuss them in detail.
 
-Notice how in the "Components of an AST" section includes an example of outputting a variable, and how the output refers to the var_name? That is what is considered valid. As for literals, regardless of what type it is, make sure it is the value of the ``value`` key, and is in double-quotes.
+### Standard Key
+A Standard Key is a data type inside of a node. In the example above, ``value`` shown in the output node, is a Standard Key. Do know, that I'll refer to "Standard Keys" as "keys" out of simplicity. As for the data past the semicolon, that is a ``value``. Now, you may be confused that a key has the same name as a keyword, but don't think about it too much. Usually, nodes require a certain amount of keys and certain names of keys in order for the statement to run, but depending on your version, an error will likely get thrown to notify you.
+ 
+### Super-Key
+A Super-Key, is a key that is usually found across a lot of nodes. Not every node, but most. Due to that, they hold special importance to all nodes that contain them. For example, ``type`` is a Super Key that defines what concept a node will use. For instance, I want to make an ``output`` statement, I use the Super Key ``type``, and give it the value ``"output"``.
+
+### Sub-Keys
+A Sub-Key is a subset of a key. Similar to Standard Keys, it must have a certain amount and certain names for the key it's attached too. The code snippet below, it from an If Statement ``condition`` key. To learn more about If Statements, please view the [If Statements Chapter](https://github.com/Elemnto56/Intextual_File_Lang/wiki/If-Statements)
+```JSON
+"condition": {
+   "left": 5,
+   "operator": "==",
+   "right": 5
+}
+```
+In this case, the ``left``, ``right``, and ``operator`` keys are the Sub-Keys to the ``condition`` key.
 
 ## Common Errors & Things not fully addressed
 I'll try to keep this section sort, as ISEC should point out the errors well enough for you to know what went wrong. 
