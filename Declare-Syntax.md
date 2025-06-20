@@ -59,6 +59,16 @@ Chars have a strict rule. You cannot use double-quotes to declare a char. Doing 
 ***
 ## RawAST Declare Syntax
 
+```JSON
+{
+ "type": "declare",
+ "var_type": "void",
+ "var_name": "x",
+ "var_value": 5
+}
+```
+
+Above, is a ``void declare`` node. It does not have a type specifier, because using it, will have ISEC automatically assume what type you need. Also, with the state of Intext as I am writing this, the type system was redundant. I won't go into to much detail about the node design due to how obvious it is, but the ``var_type`` key's value will change depending on what type you want specified. Whether it be ``char``, ``bool``, or ``string`` also make sure that the ``var_value``'s value is respective to the type. In other words, use common sense.
 
 ## Common Errors and Questions
 - **What if I don't use a type specifier?**
